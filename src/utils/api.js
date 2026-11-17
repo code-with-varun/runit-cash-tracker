@@ -575,3 +575,51 @@ export async function resetDefaultMastersAPI() {
     () => LocalStorage.resetDefaultMasters()
   );
 }
+
+// Events & Contribution Registry APIs (Moi Tracker)
+export async function getContributionsAPI(params = {}) {
+  const query = new URLSearchParams(params).toString();
+  return fetchWithFallback(
+    `/contributions\${query ? '?' + query : ''}`,
+    {},
+    () => ({
+      success: true,
+      contributions: [],
+      summary: { total_given: 0, total_received: 0, net_balance: 0 },
+      reciprocity: [],
+      events_summary: []
+    })
+  );
+}
+
+export async function addContributionAPI(data) {
+  return fetchWithFallback(
+    '/contributions',
+    {
+      method: 'POST',
+      body: JSON.stringify(data)
+    },
+    () => ({ success: true })
+  );
+}
+
+export async function updateContributionAPI(data) {
+  return fetchWithFallback(
+    `/contributions/\${data.id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    },
+    () => ({ success: true })
+  );
+}
+
+export async function deleteContributionAPI(id) {
+  return fetchWithFallback(
+    `/contributions/\${id}`,
+    {
+      method: 'DELETE'
+    },
+    () => ({ success: true })
+  );
+}

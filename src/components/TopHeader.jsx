@@ -51,6 +51,8 @@ export default function TopHeader({
     switch (tab) {
       case 'cash-tracker':
         return { title: 'Cash Tracker & Physical Ledger', subtitle: 'Cash-in-hand accounting, daily store expenses & petty cash balance register' };
+      case 'contributions':
+        return { title: 'Contributions & Gift Registry (Moi Tracker)', subtitle: 'Track function gifts given & received, reciprocity balances per person, and event-wise guest registries' };
       case 'superadmin':
         return { title: 'Super Admin Console', subtitle: 'Platform user administration, access control & system metrics' };
       case 'dashboard':

@@ -658,6 +658,34 @@ function ensureSchema(PDO $pdo): void {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
 
+    // Table 17: Contributions & Gift Registry (Moi Tracker)
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS `contributions` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `user_id` INT NOT NULL,
+            `event_name` VARCHAR(255) NOT NULL,
+            `event_type` VARCHAR(100) NOT NULL DEFAULT 'Wedding',
+            `event_date` DATE NOT NULL,
+            `direction` ENUM('given', 'received') NOT NULL DEFAULT 'given',
+            `person_name` VARCHAR(255) NOT NULL,
+            `relationship` VARCHAR(100) NOT NULL DEFAULT 'Friend',
+            `amount` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+            `payment_mode` VARCHAR(50) NOT NULL DEFAULT 'Cash',
+            `gift_description` VARCHAR(255) NULL,
+            `account_no` VARCHAR(100) NOT NULL DEFAULT 'Cash_1',
+            `notes` TEXT NULL,
+            `sync_to_ledger` TINYINT(1) NOT NULL DEFAULT 0,
+            `transaction_id` INT NULL,
+            `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            INDEX `idx_contrib_user` (`user_id`),
+            INDEX `idx_contrib_event` (`event_name`),
+            INDEX `idx_contrib_person` (`person_name`),
+            INDEX `idx_contrib_date` (`event_date`),
+            CONSTRAINT `fk_contrib_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    ");
+
     // Seed default users if empty
     $userCount = (int)$pdo->query("SELECT COUNT(*) FROM `users`")->fetchColumn();
     if ($userCount === 0) {

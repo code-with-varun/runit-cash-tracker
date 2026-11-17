@@ -1,4 +1,4 @@
-import { getClosingBalancesAPI, getApArMatrixAPI, getLoansAPI, getPortfolioAPI } from './api';
+import { getClosingBalancesAPI, getApArMatrixAPI, getLoansAPI, getPortfolioAPI, getContributionsAPI } from './api';
 import * as XLSX from 'xlsx';
 
 /**
@@ -1207,6 +1207,52 @@ export async function exportCompleteMasterExcel({
   if (portfolioData.length > 0) {
     const wsPort = XLSX.utils.json_to_sheet(portfolioData);
     XLSX.utils.book_append_sheet(wb, wsPort, 'INVESTMENTS & STOCKS');
+  }
+
+  // --- SHEET 13: CONTRIBUTIONS & GIFTS (Moi Tracker) ---
+  let contributionsData = [];
+  let reciprocityData = [];
+  try {
+    const contribRes = await getContributionsAPI().catch(() => null);
+    if (contribRes && contribRes.success) {
+      contributionsData = contribRes.contributions || [];
+      reciprocityData = contribRes.reciprocity || [];
+    }
+  } catch (e) {
+    console.warn('Could not load contributions for backup:', e);
+  }
+
+  if (contributionsData.length > 0) {
+    const wsContrib = XLSX.utils.json_to_sheet(contributionsData.map((c, i) => ({
+      'SL_NO': i + 1,
+      'EVENT_NAME': c.event_name,
+      'EVENT_TYPE': c.event_type,
+      'EVENT_DATE': c.event_date,
+      'DIRECTION': c.direction === 'given' ? 'GIFT GIVEN (OUT)' : 'GIFT RECEIVED (IN)',
+      'PERSON_NAME': c.person_name,
+      'RELATIONSHIP': c.relationship,
+      'AMOUNT': Number(c.amount || 0),
+      'PAYMENT_MODE': c.payment_mode,
+      'GIFT_DESCRIPTION': c.gift_description || '',
+      'ACCOUNT': c.account_no,
+      'NOTES': c.notes || ''
+    })));
+    XLSX.utils.book_append_sheet(wb, wsContrib, 'CONTRIBUTIONS & GIFTS');
+  }
+
+  // --- SHEET 14: SOCIAL RECIPROCITY MATRIX ---
+  if (reciprocityData.length > 0) {
+    const wsRecip = XLSX.utils.json_to_sheet(reciprocityData.map(r => ({
+      'PERSON_NAME': r.person_name,
+      'RELATIONSHIP': r.relationship,
+      'TOTAL_GIVEN': Number(r.given_amount || 0),
+      'TOTAL_RECEIVED': Number(r.received_amount || 0),
+      'NET_POSITION': Number(r.net_position || 0),
+      'TOTAL_EVENTS': Number(r.total_interactions || 0),
+      'LAST_EVENT': r.last_event || '',
+      'LAST_DATE': r.last_date || ''
+    })));
+    XLSX.utils.book_append_sheet(wb, wsRecip, 'SOCIAL RECIPROCITY');
   }
 
   // Generate file download

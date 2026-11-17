@@ -124,6 +124,15 @@ if (str_starts_with($trimmedPath, 'career')) {
     exit;
 }
 
+if (str_starts_with($trimmedPath, 'contributions')) {
+    $parts = explode('/', $trimmedPath);
+    if (isset($parts[1]) && empty($_GET['id'])) {
+        $_GET['id'] = $parts[1];
+    }
+    require __DIR__ . '/contributions.php';
+    exit;
+}
+
 // 404 Not Found fallback
 jsonResponse([
     'error' => 'API endpoint not found',

@@ -12,6 +12,7 @@ import PayablesReceivablesView from './components/PayablesReceivablesView';
 import PortfolioLedgerView from './components/PortfolioLedgerView';
 import CareerPnlView from './components/CareerPnlView';
 import ExecutiveReportsView from './components/ExecutiveReportsView';
+import ContributionTrackerView from './components/ContributionTrackerView';
 import SingleEntryForm from './components/SingleEntryForm';
 import BulkEntryGrid from './components/BulkEntryGrid';
 import CategoryManager from './components/CategoryManager';
@@ -402,6 +403,14 @@ export default function App() {
             <ExecutiveReportsView
               transactions={transactions}
               categories={categories}
+            />
+          )}
+
+          {activeTab === 'contributions' && (
+            <ContributionTrackerView
+              accounts={accounts}
+              currentUser={currentUser}
+              onReloadTransactions={refreshData}
             />
           )}
 

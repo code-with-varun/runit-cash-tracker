@@ -25,7 +25,9 @@ import {
   ShieldCheck,
   UserCheck,
   CheckCircle2,
-  Briefcase
+  Briefcase,
+  FileSpreadsheet,
+  Gift
 } from 'lucide-react';
 import brandIcon from '../assets/branding/money-matrix-icon.png';
 
@@ -76,9 +78,10 @@ export default function Sidebar({
       ]
     },
     {
-      title: 'CASH MANAGEMENT',
+      title: 'CASH & SOCIAL REGISTRY',
       items: [
         { id: 'cash-tracker', label: 'Cash Tracker', icon: Banknote, pill: 'Cash_1' },
+        { id: 'contributions', label: 'Contributions & Gifts', icon: Gift, pill: 'Moi' },
         { id: 'cash-history', label: 'Audit History (Cash Only)', icon: History, pill: 'Cash' },
       ]
     },
