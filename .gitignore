@@ -12,14 +12,6 @@ dist/
 release/dist/
 code/dist/
 
-# Root compatibility junctions
-/src
-/api
-/public
-/plannin
-/scripts
-/dist
-
 # Environment & IDE
 .env
 .env.local
