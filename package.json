@@ -19,5 +19,8 @@
     "contributions-moi"
   ],
   "author": "Varun VK",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
 }
