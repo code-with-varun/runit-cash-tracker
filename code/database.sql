@@ -5,8 +5,8 @@
 -- Compatible with MySQL 5.7+, MySQL 8.0+, MariaDB 10.3+
 -- ====================================================
 
-CREATE DATABASE IF NOT EXISTS `money_matrix_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `money_matrix_db`;
+CREATE DATABASE IF NOT EXISTS `runit_money_matrix` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `runit_money_matrix`;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `transactions`;

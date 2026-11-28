@@ -122,7 +122,7 @@ export default function SettingsModal({
             </p>
             <p style={{ fontSize: '0.78125rem', color: 'var(--accent-cr)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.375rem', fontWeight: '500' }}>
               <Database size={14} />
-              <span>Connected to MySQL Database (<code>money_matrix_db</code>)</span>
+              <span>Connected to MySQL Database (<code>runit_money_matrix</code>)</span>
             </p>
           </div>
         )}

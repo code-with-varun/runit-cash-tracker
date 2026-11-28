@@ -896,7 +896,7 @@ export default function LandingPage({
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-cr)' }}>
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-cr)' }} />
-              MySQL Active (money_matrix_db)
+              MySQL Active (runit_money_matrix)
             </span>
             <span>React + PHP API</span>
             <span>Hostinger Ready</span>
